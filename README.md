@@ -1,86 +1,75 @@
-![logo_ironhack_blue 7](https://user-images.githubusercontent.com/23629340/40541063-a07a0a8a-601a-11e8-91b5-2f13e4e6b441.png)
+# Image Classification with a CNN on CIFAR-10
 
-# Project I | Deep Learning: Image Classification with CNN
+Ironhack AI Engineering bootcamp, Project 1, by Joemar (Geri) Netz.
 
-## Task Description
+I trained my own convolutional neural network (CNN) and a VGG16 transfer learning model to recognise 10 kinds of objects in small colour pictures. I also built a small web app where you can upload a picture and see what the model recognises.
 
-Students will build a Convolutional Neural Network (CNN) model to classify images from a given dataset into predefined categories/classes.
+## Results
 
-## Datasets (pick one!)
+| Model | Test accuracy | Macro F1 | Weights | Training time* |
+|---|---|---|---|---|
+| **My own CNN** (3 VGG-style blocks, batch normalization, dropout, data augmentation) | **88.53 %** | **0.884** | 552,874 | about 38 min |
+| VGG16 transfer learning (ImageNet weights, fine-tuned) | 87.45 % | 0.874 | 14,848,586 | about 1 h 50 min |
 
-1. The dataset for this task is the CIFAR-10 dataset, which consists of 60,000 32x32 color images in 10 classes, with 6,000 images per class. You can download the dataset from [here](https://www.cs.toronto.edu/~kriz/cifar.html).
-2. The second dataset contains about 28,000 medium quality animal images belonging to 10 categories: dog, cat, horse, spyder, butterfly, chicken, sheep, cow, squirrel, elephant. The link is [here](https://www.kaggle.com/datasets/alessiocorrado99/animals10/data).
+*On a MacBook Air M5, CPU only.
 
-## Assessment Components
+My own CNN is my best model: slightly more accurate, 27 times smaller and about 3 times faster to train. Cat and dog are the hardest classes for both models.
 
-1. **Data Preprocessing**
-   - Data loading and preprocessing (e.g., normalization, resizing, augmentation).
-   - Create visualizations of some images, and labels.
+## Dataset
 
-2. **Model Architecture**
-   - Design a CNN architecture suitable for image classification.
-   - Include convolutional layers, pooling layers, and fully connected layers.
+CIFAR-10: 60,000 colour pictures of 32 x 32 pixels in 10 classes (airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck), 50,000 for training and 10,000 for testing. Keras downloads it automatically the first time (about 170 MB).
 
-3. **Model Training**
-   - Train the CNN model using appropriate optimization techniques (e.g., stochastic gradient descent, Adam).
-   - Utilize techniques such as early stopping to prevent overfitting.
+## Files
 
-4. **Model Evaluation**
-   - Evaluate the trained model on a separate validation set.
-   - Compute and report metrics such as accuracy, precision, recall, and F1-score.
-   - Visualize the confusion matrix to understand model performance across different classes.
+| File | What it does |
+|---|---|
+| `project_tools.py` | Class names, loading CIFAR-10 and preparing the pictures (used by all steps) |
+| `step1_explore_data.py` | Counts the pictures per class and saves an example grid |
+| `step2_train_model.py` | Builds and trains my CNN, saves the model and the training curves |
+| `step3_evaluation_model.py` | Tests my CNN: accuracy, precision, recall, F1, confusion matrix, wrong guesses |
+| `step4_transfer_learning_vgg16.py` | Transfer learning with VGG16 in two rounds (frozen, then fine-tuned) |
+| `step5_evaluation_vgg16.py` | Tests the VGG16 model the same way as step 3 |
+| `make_test_pictures.py` | Saves one test picture per class into `test_pictures/` for the app |
+| `app.py` | The Streamlit web app |
+| `models/` | The trained models (`cnn_cifar10.keras`, `vgg16_cifar10.keras`) |
+| `figures/` | All charts and the classification reports |
+| `test_pictures/` | 10 test pictures the models never saw during training |
 
-5. **Transfer Learning**
-    - Evaluate the accuracy of your model on a pre-trained models like ImagNet, VGG16, Inception... (pick one an justify your choice)
-        - You may find this [link](https://www.tensorflow.org/tutorials/images/transfer_learning_with_hub) helpful.
-        - [This](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) is the Pytorch version.
-    - Perform transfer learning with your chosen pre-trained models i.e., you will probably try a few and choose the best one.
+## Installation
 
-5. **Code Quality**
-   - Well-structured and commented code.
-   - Proper documentation of functions and processes.
-   - Efficient use of libraries and resources.
+Tested with Python 3.12.
 
-6. **Report**
-   - Write a concise report detailing the approach taken, including:
-     - Description of the chosen CNN architecture.
-     - Explanation of preprocessing steps.
-     - Details of the training process (e.g., learning rate, batch size, number of epochs).
-     - Results and analysis of models performance.
-     - What is your best model. Why?
-     - Insights gained from the experimentation process.
-   - Include visualizations and diagrams where necessary.
-   
- 7. **Model deployment**
-     - Pick the best model 
-     - Build an app using Flask - Can you host somewhere other than your laptop? **+5 Bonus points if you use [Tensorflow Serving](https://www.tensorflow.org/tfx/guide/serving)**
-     - User should be able to upload one or multiples images get predictions including probabilities for each prediction
-    
+```bash
+git clone https://github.com/GeriNetz-hub/project-1-deep-learning-image-classification-with-cnn.git
+cd project-1-deep-learning-image-classification-with-cnn
+conda create -n ironhack python=3.12
+conda activate ironhack
+pip install -r requirements.txt
+```
 
-## Evaluation Criteria
+## How to run
 
-- Accuracy of the trained models on the validation set. **30 points**
-- Clarity and completeness of the report. **20 points**
-- Quality of code implementation. **5 points**
-- Proper handling of data preprocessing and models training. **30 points**
-- Demonstration of understanding key concepts of deep learning. **5 points**
-- Model deployment. **10 points**
+Run the steps in order from the project folder. A step that shows a chart waits until you close the chart window.
 
- <span style="color:red; weight: bold">**Passing Score is 70 points**</span>.
+```bash
+python step1_explore_data.py
+python step2_train_model.py
+python step3_evaluation_model.py
+python step4_transfer_learning_vgg16.py
+python step5_evaluation_vgg16.py
+```
 
-## Submission Details
+The trained models are already in `models/`, so you can skip the long training steps 2 and 4 and go straight to steps 3 and 5. Step 4 downloads the VGG16 ImageNet weights the first time (about 58 MB). On a Mac you can keep the computer awake during long training with `caffeinate -i python step4_transfer_learning_vgg16.py`.
 
-- Deadline for submission: end of the week or as communicated by your teaching team.
-- Submit the following:
-  1. Python code files (`*.py`, `ipynb`) containing the model implementation and training process.
-  2. A data folder with 5-10 images to test the deployed model/app if hosted somewhere else other than your laptop (strongly recommended! Not a must have)
-  2. A PDF report documenting the approach, results, and analysis.
-  3. Any additional files necessary for reproducing the results (e.g., requirements.txt, README.md).
-  4. PPT presentation
+## The web app
 
-## Additional Notes
+```bash
+python -m streamlit run app.py
+```
 
-- Students are encourage to experiment with different architectures, hyper-parameters, and optimization techniques.
-- Provide guidance and resources for troubleshooting common issues during model training and evaluation.
-- Students will discuss their approaches and findings in class during assessment evaluation sessions.
+The app opens at http://localhost:8501. Upload one or more pictures (for example from `test_pictures/`), and the app shows which class my CNN recognises, with the probability for all 10 classes. It runs only on your own computer. Stop it with Control + C in the terminal.
 
+## Report and presentation
+
+- `report.pdf`: approach, results and analysis
+- `presentation.pptx`: the slides for the class presentation
