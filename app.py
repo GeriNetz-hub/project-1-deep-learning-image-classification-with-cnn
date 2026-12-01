@@ -1,4 +1,4 @@
-"""Step 4: a small web app. Upload pictures and the CNN says what it sees."""
+"""The web app: upload pictures and my CNN says which class it sees, with probabilities."""
 from pathlib import Path
 
 import keras

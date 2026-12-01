@@ -9,3 +9,5 @@ __pycache__/
 .env
 # Jupyter's automatic backup copies
 .ipynb_checkpoints/
+# PowerPoint's temporary file while the presentation is open
+~$*
