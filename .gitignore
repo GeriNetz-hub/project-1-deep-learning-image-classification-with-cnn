@@ -11,3 +11,5 @@ __pycache__/
 .ipynb_checkpoints/
 # PowerPoint's temporary file while the presentation is open
 ~$*
+# my speaker notes stay on the Mac
+Speaker_notes*

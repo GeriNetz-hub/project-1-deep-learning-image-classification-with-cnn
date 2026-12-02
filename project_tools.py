@@ -25,3 +25,10 @@ def prepare_data_vgg16(pictures, labels):  # <-- NEW (whole function, at the ver
     pictures_ready = preprocess_input(pictures.astype("float32"))
     labels_ready = to_categorical(labels, 10)
     return pictures_ready, labels_ready
+
+
+def prepare_data_efficientnet(pictures, labels):
+    """Keep the pixels at 0-255 (EfficientNet scales them itself) and one-hot the labels."""
+    pictures_ready = pictures.astype("float32")
+    labels_ready = to_categorical(labels, 10)
+    return pictures_ready, labels_ready
